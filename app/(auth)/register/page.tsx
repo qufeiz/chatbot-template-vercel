@@ -36,10 +36,12 @@ export default function Page() {
       });
     } else if (state.status === "success") {
       toast({ type: "success", description: "Account created successfully!" });
-
       setIsSuccessful(true);
-      updateSession();
-      router.refresh();
+
+      // Simple timeout to allow toast to show, then redirect
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1000);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.status, router.refresh, updateSession]);
